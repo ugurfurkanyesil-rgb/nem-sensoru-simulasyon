@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Su emen polimer ve kapasite (HS1101LF polinomu)</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#F5F7F4}canvas{display:block;width:100%;height:100%}</style></head><body><canvas id="c"></canvas><script>
+const cv=document.getElementById('c'),x=cv.getContext('2d'),DW=792,DH=640;let s,ox,oy,d;
+function rs(){d=devicePixelRatio||1;const W=innerWidth,H=innerHeight;cv.width=W*d;cv.height=H*d;s=Math.min(W/DW,H/DH);ox=(W-DW*s)/2;oy=(H-DH*s)/2}
+addEventListener('resize',rs);rs();
+const FF='system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif',F=(n,k)=>n.toFixed(k).replace('.',','),R=Math.random,A=[],P=[],TR=[];
+for(let i=0;i<46;i++)A.push({x:24+R()*744,y:50+R()*140,a:R()*6.3,r:i/46,al:0,an:R()*6.3});
+for(let i=0;i<44;i++){const bx=34+R()*724,by=240+R()*165;P.push({bx,by,r:i/44,al:0,an:R()*6.3})}
+for(let i=0;i<5;i++)TR.push({x:60+i*150+R()*60,ph:i/5,an:R()*6.3});
+function rr(X,Y,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h)}
+function mol(X,Y,a,an){if(a<0.02)return;x.globalAlpha=a;x.fillStyle='#8FA6AF';for(const k of[-1,1]){x.beginPath();x.arc(X+Math.cos(an+k*0.9)*9,Y+Math.sin(an+k*0.9)*9,4.5,0,7);x.fill()}x.fillStyle='#1FA9A0';x.beginPath();x.arc(X,Y,7,0,7);x.fill();x.globalAlpha=1}
+const C=rh=>180*(3.903e-8*rh**3-8.294e-6*rh*rh+2.188e-3*rh+0.898);
+let last=performance.now();
+function fr(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const t=now/1000,rh=50+42*Math.sin(t*2*Math.PI/12),c=C(rh);
+x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(d*s,0,0,d*s,ox*d,oy*d);
+x.fillStyle='#5A6472';x.font='24px '+FF;x.fillText('Hava',24,32);
+x.fillStyle='#F6DDB0';x.fillRect(16,220,760,200);
+x.strokeStyle='rgba(11,122,116,'+(0.1+0.5*rh/100)+')';x.lineWidth=2;for(let X=56;X<760;X+=44){x.beginPath();x.moveTo(X,222);x.lineTo(X,418);x.stroke()}
+x.fillStyle='#B8901E';for(let X=16;X<776;X+=64)x.fillRect(X,210,50,10);x.fillRect(16,420,760,12);x.fillStyle='#A9B7BF';x.fillRect(16,432,760,20);
+A.forEach(m=>{m.a+=(R()-0.5)*0.4;m.x+=Math.cos(m.a)*28*dt;m.y+=Math.sin(m.a)*28*dt;if(m.x<24||m.x>768)m.a=Math.PI-m.a;if(m.y<50||m.y>192)m.a=-m.a;m.x=Math.max(24,Math.min(768,m.x));m.y=Math.max(50,Math.min(192,m.y));m.an+=dt;m.al+=((m.r<rh/100?1:0)-m.al)*dt*2;mol(m.x,m.y,m.al,m.an)});
+TR.forEach(q=>{const p=(t/3+q.ph)%1;mol(q.x,150+p*150,(rh/100)*Math.sin(p*Math.PI),q.an+t)});
+P.forEach(p=>{p.al+=((p.r<rh/100?1:0)-p.al)*dt*1.5;mol(p.bx+Math.sin(t*1.3+p.r*40)*4,p.by+Math.cos(t*1.1+p.r*30)*4,p.al,p.an)});
+x.fillStyle='#7A5A10';x.font='600 24px '+FF;x.fillText('Polimer (εr ≈ 3,4) + emilen su',30,410);
+x.fillStyle='#5A6472';x.font='24px '+FF;x.fillText('Bağıl nem',24,500);x.fillText('Kapasite (HS1101LF)',400,500);
+x.fillStyle='#0F1B2D';x.font='700 48px '+FF;x.fillText(Math.round(rh)+' %RH',24,556);
+x.fillStyle='#0B7A74';x.fillText(F(c,1)+' pF',400,556);
+rr(24,580,744,16,8);x.fillStyle='#E6EDEE';x.fill();rr(24,580,744*(c-161.6)/31.5,16,8);x.fillStyle='#1FA9A0';x.fill();
+x.fillStyle='#5A6472';x.font='24px '+FF;x.fillText('161,6 pF',24,628);x.textAlign='right';x.fillText('193,1 pF',768,628);x.textAlign='left';
+requestAnimationFrame(fr)}
+requestAnimationFrame(fr);
+</script></body></html>

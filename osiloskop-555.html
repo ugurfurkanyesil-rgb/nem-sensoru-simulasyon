@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>555 osilatörü: Vc, Vout ve frekans sayımı</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#F5F7F4}canvas{display:block;width:100%;height:100%}</style></head><body><canvas id="c"></canvas><script>
+const cv=document.getElementById('c'),x=cv.getContext('2d'),DW=792,DH=640;let s,ox,oy,d;
+function rs(){d=devicePixelRatio||1;const W=innerWidth,H=innerHeight;cv.width=W*d;cv.height=H*d;s=Math.min(W/DW,H/DH);ox=(W-DW*s)/2;oy=(H-DH*s)/2}
+addEventListener('resize',rs);rs();
+const FF='system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif',F=(n,k)=>n.toFixed(k).replace('.',',');
+const C=rh=>180*(3.903e-8*rh**3-8.294e-6*rh*rh+2.188e-3*rh+0.898);
+function rr(a,b,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)}
+function tile(X,lab,val){rr(X,480,186,150,14);x.fillStyle='#E6EDEE';x.fill();x.fillStyle='#5A6472';x.font='24px '+FF;x.fillText(lab,X+14,520);x.fillStyle='#0F1B2D';x.font='700 34px '+FF;x.fillText(val,X+14,585)}
+function fr(now){const t=now/1000,rh=50+45*Math.sin(t*2*Math.PI/12),c=C(rh),f=6660*180/c,P=1/f,h=P/2,tau=h/Math.LN2,Tw=1.2e-3;
+x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(d*s,0,0,d*s,ox*d,oy*d);
+rr(0,0,792,460,18);x.fillStyle='#0B1620';x.fill();
+x.strokeStyle='rgba(255,255,255,0.08)';x.lineWidth=1;for(let i=1;i<10;i++){x.beginPath();x.moveTo(20+i*75.2,10);x.lineTo(20+i*75.2,450);x.stroke()}
+for(const yy of[230]){x.beginPath();x.moveTo(10,yy);x.lineTo(782,yy);x.stroke()}
+const vy=v=>210-v*170;
+x.setLineDash([6,8]);x.strokeStyle='rgba(233,162,59,0.45)';for(const v of[1/3,2/3]){x.beginPath();x.moveTo(20,vy(v));x.lineTo(772,vy(v));x.stroke()}x.setLineDash([]);
+x.fillStyle='rgba(233,162,59,0.8)';x.font='24px '+FF;x.textAlign='right';x.fillText('⅔ Vcc',772,vy(2/3)-8);x.fillText('⅓ Vcc',772,vy(1/3)+30);x.textAlign='left';
+x.strokeStyle='#E9A23B';x.lineWidth=3.5;x.beginPath();
+for(let p=0;p<=752;p+=2){const tt=p/752*Tw,ph=tt%P,v=ph<h?1-(2/3)*Math.exp(-ph/tau):(2/3)*Math.exp(-(ph-h)/tau);p?x.lineTo(20+p,vy(v)):x.moveTo(20+p,vy(v))}x.stroke();
+x.strokeStyle='#4FD1C5';x.beginPath();let prev=null;
+for(let p=0;p<=752;p+=1){const tt=p/752*Tw,o=(tt%P)<h?1:0,yy=o?290:410;if(prev===null)x.moveTo(20+p,yy);else if(prev!==yy){x.lineTo(20+p,prev);x.lineTo(20+p,yy)}else x.lineTo(20+p,yy);prev=yy}x.stroke();
+x.fillStyle='#E9A23B';x.font='24px '+FF;x.fillText('Vc: sensör kondansatörü',20,36);
+x.fillStyle='#4FD1C5';x.fillText('Vout: 555 çıkışı',20,266);
+x.fillStyle='#8FA3B3';x.textAlign='right';x.fillText('0,12 ms/kare',772,446);x.textAlign='left';
+tile(0,'Bağıl nem',Math.round(rh)+' %');tile(202,'Kapasite',F(c,1)+' pF');tile(404,'Frekans',Math.round(f)+' Hz');tile(606,'100 ms sayım',String(Math.floor(f*0.1)));
+requestAnimationFrame(fr)}
+requestAnimationFrame(fr);
+</script></body></html>

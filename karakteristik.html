@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HS1101LF C–RH karakteristiği</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#F5F7F4}canvas{display:block;width:100%;height:100%}</style></head><body><canvas id="c"></canvas><script>
+const cv=document.getElementById('c'),x=cv.getContext('2d'),DW=1000,DH=640;let s,ox,oy,d;
+function rs(){d=devicePixelRatio||1;const W=innerWidth,H=innerHeight;cv.width=W*d;cv.height=H*d;s=Math.min(W/DW,H/DH);ox=(W-DW*s)/2;oy=(H-DH*s)/2}
+addEventListener('resize',rs);rs();
+const FF='system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif',F=(n,k)=>n.toFixed(k).replace('.',',');
+const C=rh=>180*(3.903e-8*rh**3-8.294e-6*rh*rh+2.188e-3*rh+0.898);
+const X=rh=>110+rh*8.6,Y=c=>540-(c-158)*(510/38);
+const TB=[161.6,165.4,169.0,172.3,175.5,178.5,181.4,184.3,187.2,190.1,193.1];
+function rr(a,b,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)}
+function fr(now){const t=now/1000,rh=50-50*Math.cos(t*2*Math.PI/10),c=C(rh);
+x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(d*s,0,0,d*s,ox*d,oy*d);
+x.strokeStyle='#DCE4E6';x.lineWidth=1.5;x.font='24px '+FF;x.fillStyle='#5A6472';
+for(let r=0;r<=100;r+=20){x.beginPath();x.moveTo(X(r),30);x.lineTo(X(r),540);x.stroke();x.textAlign='center';x.fillText(String(r),X(r),574)}
+for(let v=160;v<=190;v+=10){x.beginPath();x.moveTo(110,Y(v));x.lineTo(970,Y(v));x.stroke();x.textAlign='right';x.fillText(String(v),98,Y(v)+8)}
+x.textAlign='center';x.fillText('Bağıl nem (%RH)',540,622);
+x.save();x.translate(26,285);x.rotate(-Math.PI/2);x.fillText('C (pF)',0,0);x.restore();
+x.strokeStyle='#4A5568';x.lineWidth=2;x.beginPath();x.moveTo(110,30);x.lineTo(110,540);x.lineTo(970,540);x.stroke();
+x.setLineDash([12,10]);x.strokeStyle='#C57F12';x.lineWidth=3;x.beginPath();x.moveTo(X(0),Y(180-0.31*55));x.lineTo(X(100),Y(180+0.31*45));x.stroke();x.setLineDash([]);
+x.strokeStyle='#1FA9A0';x.lineWidth=5;x.beginPath();for(let r=0;r<=100;r+=1){const px=X(r),py=Y(C(r));r?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+x.fillStyle='#0F1B2D';TB.forEach((v,i)=>{x.beginPath();x.arc(X(i*10),Y(v),6,0,7);x.fill()});
+x.textAlign='left';x.font='24px '+FF;
+x.strokeStyle='#1FA9A0';x.lineWidth=5;x.beginPath();x.moveTo(135,58);x.lineTo(175,58);x.stroke();x.fillStyle='#0F1B2D';x.fillText('Datasheet polinomu',187,66);
+x.beginPath();x.arc(155,100,6,0,7);x.fill();x.fillText('Datasheet tablosu',187,108);
+x.setLineDash([12,10]);x.strokeStyle='#C57F12';x.lineWidth=3;x.beginPath();x.moveTo(135,142);x.lineTo(175,142);x.stroke();x.setLineDash([]);x.fillText('Doğrusal yaklaşım: 0,31 pF/%RH',187,150);
+const px=X(rh),py=Y(c);x.strokeStyle='rgba(15,27,45,0.35)';x.lineWidth=2;x.setLineDash([6,6]);x.beginPath();x.moveTo(px,540);x.lineTo(px,py);x.lineTo(110,py);x.stroke();x.setLineDash([]);
+x.beginPath();x.arc(px,py,11,0,7);x.fillStyle='#0B7A74';x.fill();x.strokeStyle='#FCFDFB';x.lineWidth=3;x.stroke();
+const lab=Math.round(rh)+' %RH → '+F(c,1)+' pF';x.font='700 26px '+FF;const w=x.measureText(lab).width+28;const bx=rh>55?px-w-20:px+20,by=py-74;
+rr(bx,by,w,44,10);x.fillStyle='#0F1B2D';x.fill();x.fillStyle='#F5F7F4';x.fillText(lab,bx+14,by+31);
+requestAnimationFrame(fr)}
+requestAnimationFrame(fr);
+</script></body></html>

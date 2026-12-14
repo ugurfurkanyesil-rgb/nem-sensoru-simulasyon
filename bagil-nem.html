@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bağıl nem ve sıcaklık (Pv sabit, varsayımsal 11 hPa)</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#F5F7F4}canvas{display:block;width:100%;height:100%}</style></head><body><canvas id="c"></canvas><script>
+const cv=document.getElementById('c'),x=cv.getContext('2d'),DW=792,DH=640;let s,ox,oy,d;
+function rs(){d=devicePixelRatio||1;const W=innerWidth,H=innerHeight;cv.width=W*d;cv.height=H*d;s=Math.min(W/DW,H/DH);ox=(W-DW*s)/2;oy=(H-DH*s)/2}
+addEventListener('resize',rs);rs();
+const FF='system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif',F=(n,k)=>n.toFixed(k).replace('.',','),R=Math.random,M=[];
+for(let i=0;i<40;i++)M.push({x:50+R()*420,y:80+R()*310,a:R()*6.3,an:R()*6.3});
+function rr(X,Y,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h)}
+function mol(X,Y,an){x.fillStyle='#9AB0B8';for(const k of[-1,1]){x.beginPath();x.arc(X+Math.cos(an+k*0.9)*9,Y+Math.sin(an+k*0.9)*9,4.5,0,7);x.fill()}x.fillStyle='#1FA9A0';x.beginPath();x.arc(X,Y,7,0,7);x.fill()}
+let last=performance.now();
+function fr(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const t=now/1000;
+const T=22.5+12.5*Math.sin(t*2*Math.PI/14),Ps=6.112*Math.exp(17.62*T/(243.12+T)),Pv=11,RH=Math.min(100,Pv/Ps*100);
+x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(d*s,0,0,d*s,ox*d,oy*d);
+x.fillStyle='#5A6472';x.font='24px '+FF;x.fillText('Kapalı kap: su buharı miktarı sabit',20,34);
+rr(20,50,480,370,18);x.fillStyle='#FCFDFB';x.fill();x.strokeStyle='#C9D6DA';x.lineWidth=3;x.stroke();
+const sp=25+5*T;M.forEach(m=>{m.a+=(R()-0.5)*0.5;m.x+=Math.cos(m.a)*sp*dt;m.y+=Math.sin(m.a)*sp*dt;if(m.x<36||m.x>484)m.a=Math.PI-m.a;if(m.y<66||m.y>404)m.a=-m.a;m.x=Math.max(36,Math.min(484,m.x));m.y=Math.max(66,Math.min(404,m.y));m.an+=dt*sp/40;mol(m.x,m.y,m.an)});
+const f=(T-5)/35,cr=Math.round(11+(233-11)*f),cg=Math.round(122+(162-122)*f),cb=Math.round(116+(59-116)*f),col='rgb('+cr+','+cg+','+cb+')';
+rr(558,60,40,330,20);x.fillStyle='#E6EDEE';x.fill();
+x.beginPath();x.arc(578,400,32,0,7);x.fillStyle=col;x.fill();
+const hh=20+f*300;rr(566,390-hh,24,hh+10,12);x.fillStyle=col;x.fill();
+x.fillStyle='#5A6472';x.font='24px '+FF;x.fillText('Sıcaklık',625,180);
+x.fillStyle='#0F1B2D';x.font='700 36px '+FF;x.fillText(F(T,1)+' °C',625,225);
+const k=700/60;
+x.fillStyle='#4A5568';x.font='24px '+FF;x.fillText('Psat (taşınabilecek en fazla): '+F(Ps,1)+' hPa',20,470);
+rr(20,482,Ps*k,26,6);x.fillStyle='#C9D6DA';x.fill();
+x.fillStyle='#4A5568';x.fillText('Pv (havadaki su buharı, varsayımsal): '+F(Pv,1)+' hPa',20,540);
+rr(20,552,Pv*k,26,6);x.fillStyle='#1FA9A0';x.fill();
+x.fillStyle='#0B7A74';x.font='700 34px '+FF;x.fillText('RH = Pv / Psat × 100 = '+Math.round(RH)+' %',20,625);
+requestAnimationFrame(fr)}
+requestAnimationFrame(fr);
+</script></body></html>
